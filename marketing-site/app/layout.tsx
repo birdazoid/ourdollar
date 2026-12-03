@@ -32,6 +32,9 @@ export const metadata: Metadata = {
     siteName: siteConfig.name,
     type: 'website',
   },
+  twitter: {
+    card: 'summary_large_image',
+  },
   icons: {
     icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }],
   },
