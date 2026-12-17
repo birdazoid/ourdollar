@@ -364,7 +364,14 @@ export default function AddExpenseScreen() {
                 setShowSug(true);
               }}
               onFocus={() => setShowSug(true)}
+              // Autocorrect rewrites business names (QuikTrip) when the field
+              // loses focus. The suggestions below do that job instead.
+              autoCorrect={false}
+              spellCheck={false}
             />
+            {/* In the page flow, not floating over it: a list that hangs
+                outside its parent doesn't reliably receive taps on the whole
+                row. */}
             {showSug && suggestions.length > 0 && (
               <Card style={styles.sugBox}>
                 {suggestions.map((m) => (
@@ -372,7 +379,9 @@ export default function AddExpenseScreen() {
                     key={m.label}
                     accessibilityRole="button"
                     accessibilityLabel={`Use ${m.label}, ${fmt(m.amount)}`}
-                    style={styles.sugRow}
+                    // Highlights under the finger, so it's clear which row
+                    // the tap landed on.
+                    style={({ pressed }) => [styles.sugRow, pressed && styles.sugRowPressed]}
                     onPress={() => {
                       setLabel(m.label);
                       if (!category) setCategory(m.category);
@@ -611,8 +620,8 @@ const styles = StyleSheet.create({
   content: { paddingHorizontal: Spacing.four, paddingBottom: Spacing.six },
   gap: { height: Spacing.three },
   flex: { flex: 1 },
-  labelWrap: { marginTop: Spacing.three, position: 'relative', zIndex: 10 },
-  sugBox: { position: 'absolute', top: 56, left: 0, right: 0, padding: 0, zIndex: 20 },
+  labelWrap: { marginTop: Spacing.three },
+  sugBox: { marginTop: Spacing.one, padding: 0, overflow: 'hidden' },
   sugRow: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -622,6 +631,7 @@ const styles = StyleSheet.create({
     borderBottomWidth: StyleSheet.hairlineWidth,
     borderBottomColor: 'rgba(61,64,91,0.1)',
   },
+  sugRowPressed: { backgroundColor: 'rgba(61,64,91,0.08)' },
   sugLabel: { flexDirection: 'row', alignItems: 'center', gap: Spacing.two, flex: 1 },
   sugLabelText: { flexShrink: 1 },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.two },
